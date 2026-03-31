@@ -23,6 +23,27 @@ def string_checker(question, valid_ans=("yes", "no")):
        print(error)
        print()
 
+def calculate_type_checker(question,valid_ans=("perimeter", "area")):
+    error = f"Please enter s valid option from the following list: {valid_ans}"
+
+    while True:
+
+        # Get user response and make sure it's lowercase
+        user_response = input(question).lower()
+
+        for item in valid_ans:
+            # check if the user response is a word in the list
+            if item == user_response:
+                return item
+
+            # check if the user response is the same as
+            # the first letter of an item in the list
+            elif user_response == item[0]:
+                return item
+
+        # print error if user does not enter something that is valid
+        print(error)
+        print()
 
 # Ask user for width and loop until they
 # enter a number that is more than zero
@@ -77,12 +98,6 @@ o It is impossible to calculate overly complex shapes like circles.
 
 # Main routine Starts here
 
-# Initialise game variables
-mode = "regular"
-
-rounds_played = 0
-round_tied = 0
-rounds_lost = 0
 
 shape_list = ["triangle", "square", "rectangle", "xxx"]
 game_history = []
@@ -99,26 +114,70 @@ want_instructions =string_checker("Do you want to see instructions? ")
 if want_instructions == "yes":
     instructions()
 
-Keep_going = ""
 
 while True:
     user_choice = string_checker("which shape you want to calculation?", shape_list)
     print("You choose", user_choice)
-    formula = f"you want to calculation perimeter or area? "
+    formula = calculate_type_checker("you want to calculation perimeter or area. ")
+    print("You choose", formula)
+
+
 
     if user_choice in ["square"]:
-        side = float(input("side: "))
-        perimeter = 4 * side
-        area = side * side
+        #ask user the side of square
+        side = num_check("side: ")
+        # check shape type user want to calculation
+        if formula == "perimeter":
+            #calculation square perimeter
+            perimeter = 4 * side
+            print(f"The perimeter of a square is {perimeter}")
+        elif formula == "area":
+            area = side * side
+            print(f"The area of a square is {area}")
 
 
-    elif user_choice in ["triangle"]:
-        height = float(input("height: "))
-        base = float(input("base: "))
 
 
-    if user_choice == "xxx":
+
+    elif user_choice == "triangle":
+
+        if formula == "perimeter":
+            side1 = num_check("side 1: ")
+            side2 = num_check("side 2: ")
+            side3 = num_check("side 3: ")
+            perimeter = side1 + side2 + side3
+            print(f"The perimeter of triangle is {perimeter}")
+        elif formula == "area":
+            base = num_check("base: ")
+            height = num_check("height")
+            area = base * height * 0.5
+            print(f"The perimeter of triangle is {area}")
+
+
+    elif user_choice == "rectangle":
+        width = num_check("width: ")
+        long = num_check("long: ")
+
+        if formula == "perimeter":
+            perimeter = (2 * width) + (2 * long)
+            print(f"The perimeter of rectangle is {perimeter}")
+        elif formula == "area":
+            area = width * long
+            print(f"The area of rectangle is {area}")
+
+    print()
+
+    keep_going = yes_no("Do you want to continue calculating?")
+
+
+    if keep_going == "no":
         break
+    else:
+        continue
+
+
+print(" Thank you use the perimeter and area calculation!!! ")
+
 
 
 
